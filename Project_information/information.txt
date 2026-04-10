@@ -1,0 +1,1046 @@
+i believe its a new dawn new begining its a new run book  howp you have gon through the previous code see how good it its and its architecture 
+(D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\
+"D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\config.py"
+"D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\extractor.py"
+"D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\file_generator.py"
+"D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\main.py"
+"D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\orchestrator.py"
+"D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\scraper.py"
+"D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\README.md")
+i have already prepared the master (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\USAF_CENSUS_RunBook.docx) we will be updating this master without afecting other data point accuracy is highly appreciated  then duplicated it as an xls file save it as the new output 
+) analyze the scripts weel we gona use the architecture  
+but here are some aditional instructions(D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\Project_information\PIPELINE_PROMPT.md)
+
+now weare getting started on a new runnbook(D:\Projects\SIMBA-RUNBOOKS\MILSTRIND_RunBook\Project_information\MILSTRIND_RunBook.xlsx) its a .xlsx file
+Here is the csv version (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\USAF_CENSUS_DATA_20230214 - DATA.csv) of the manual data
+HEre is the xlsx version (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\USAF_CENSUS_DATA_20230214.xlsx)
+Meta  file you can create one for now i dont have a sample
+
+analyze them first before we started 
+thistime we will  have the config.py  add the necessary collumns mapinng since the sub headers and headers in the manual data will be exactly the way they are to every output and in the exact arrangemen  since they are absolute unless other wise
+remember they are absolute so store them in the config .py
+(D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\USAF_CENSUS_DATA_20230214 - DATA.csv)  analyze these files verry keenly they are verry important  lets get started
+
+lets first start with the scraper.py 
+we need to  visit this link using selenium stealth ensure we mimic human clicks   and winreg too ensure it works for linux too other wise if it cant dont use it also ensure also works for headles true too
+(https://www.census.gov/programs-surveys/aspp/data/tables.All.List_19451930.html#list-tab-List_19451930) these will lead you to all the (Annual Survey of Public Pensions) reports  automatically based on the runbook  
+this (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\image1.png) is what the site will look like here is a sample html(D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\sample.txt)
+its a 3000 line file dontry reading the whole of it concentrate on only the important sections (<div class="responsivegrid uscb-main-responsivegrid uscb-grid-6 uscb-grid-tbl-12 uscb-grid-mbl-4 uscb-grid-offset-L-tbl-0 aem-GridColumn--tablet--10 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--tablet--none aem-GridColumn--phone--10 aem-GridColumn aem-GridColumn--offset--phone--1 aem-GridColumn--default--8 aem-GridColumn--offset--default--0 aem-GridColumn--offset--tablet--1">
+
+
+<div class="aem-Grid aem-Grid--8 aem-Grid--tablet--10 aem-Grid--default--8 aem-Grid--phone--10 ">
+    
+    <div class="richtext text parbase aem-GridColumn--tablet--10 aem-GridColumn--phone--10 aem-GridColumn aem-GridColumn--default--8">
+	<div class="listabstract">
+		
+		
+		
+		<p>Stats displayed in columns and rows with title, ID, notes, sources and release date. Many tables on census.gov are in downloadable XLS, CVS and PDF file formats.&nbsp;<a href="https://data.census.gov/cedsci/">Census Enterprise Dissemination Services and Consumer Innovation (CEDSCI)</a>&nbsp;tables can be modified, bookmarked/saved, printed, and downloaded.</p>
+<p>
+</p>
+
+		
+			
+	</div>
+
+
+<script>
+	$(document).ready( function() {
+		  // Only run once 
+		if ( $( '#covid-schema' ).length === 0 ) {
+			var $schemas = $( '.uscb-schema-covid' );
+			$schemas.each( function( idx, schema ) {
+				var $schemaElement = $( document.createElement( 'script' ) );
+				$schemaElement.attr( 'id', 'covid-schema' );
+				$schemaElement.attr( 'type', 'application/ld+json' );
+				$schemaElement.text( schema.innerText );
+
+				$( 'head' ).append( $schemaElement );
+				schema.innerText = '';
+			});
+		}
+	});
+</script>
+</div>
+<div class="text-list list-base list uscb-list-text__6-column aem-GridColumn--tablet--10 aem-GridColumn--phone--10 aem-GridColumn aem-GridColumn--default--8">
+
+
+
+
+
+
+
+<div id="text-list-c46df34b16" class="uscb-list-text">
+    
+    
+
+    
+    <!-- <div class="uscb-list__derived">
+        indexPagination: false
+        indexFiltering: false
+        indexSorting: true
+    </div> -->
+
+    
+
+    <ul id="text-list-c46df34b16_tabs" class="uscb-result__tabs" role="menu">
+          <!-- Desktop / tablet -->
+        <div class="uscb-layout-row uscb-hide-md">
+            <li class="uscb-result__tabs-tab  uscb-layout-align-center-center" tabindex="0" onclick="ResultTabs.changeTab( 'all', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, 'all', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )">All</li>
+            
+            <!-- Display the first 5 tabs -->
+            
+                <li class="uscb-result__tabs-tab uscb-result__tabs-tab-selected uscb-layout-align-center-center" tabindex="0" onclick="ResultTabs.changeTab( '2024', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2024', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )">
+                    
+                        <span>2024</span>
+                        
+                    
+                </li>
+
+                
+                    
+                
+            
+                <li class="uscb-result__tabs-tab  uscb-layout-align-center-center" tabindex="0" onclick="ResultTabs.changeTab( '2023', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2023', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )">
+                    
+                        <span>2023</span>
+                        
+                    
+                </li>
+
+                
+            
+                <li class="uscb-result__tabs-tab  uscb-layout-align-center-center" tabindex="0" onclick="ResultTabs.changeTab( '2022', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2022', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )">
+                    
+                        <span>2022</span>
+                        
+                    
+                </li>
+
+                
+            
+                <li class="uscb-result__tabs-tab  uscb-layout-align-center-center" tabindex="0" onclick="ResultTabs.changeTab( '2021', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2021', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )">
+                    
+                        <span>2021</span>
+                        
+                    
+                </li>
+
+                
+            
+                <li class="uscb-result__tabs-tab  uscb-layout-align-center-center" tabindex="0" onclick="ResultTabs.changeTab( '2020', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2020', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )">
+                    
+                        <span>2020</span>
+                        
+                    
+                </li>
+
+                
+            
+
+            <!-- "More" dropdown containing tabs beyond the first 5 -->
+            
+            <div class="uscb-result__tabs-tab-more_container uscb-input-wrapper">
+                <li class="uscb-result__tabs-tab uscb-result__tabs-tab-more uscb-layout-align-center-center" tabindex="0" onclick="DropdownUtil.toggle( 'tab\u002Dmore_text\u002Dlist\u002Dc46df34b16' )" onkeydown="DropdownUtil.keydownToggle( event, 'tab\u002Dmore_text\u002Dlist\u002Dc46df34b16' ); event.preventDefault">
+                    <span>More</span>
+                    <i class="o-navigation-down-1"></i>
+                </li>
+
+                <ul id="tab-more_text-list-c46df34b16" class="tab-more_text-list-c46df34b16 uscb-result__tabs-dropdown uscb-filter-list uscb-hide" style="position: absolute; float: left; z-index: 9999;">
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2019', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2019', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2019</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2018', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2018', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2018</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2017', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2017', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2017</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2016', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2016', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2016</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2015', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2015', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2015</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2014', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2014', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2014</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2013', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2013', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2013</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2012', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2012', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2012</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2011', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2011', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2011</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2010', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2010', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2010</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2009', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2009', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2009</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2008', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2008', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2008</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2007', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2007', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2007</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2006', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2006', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2006</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2005', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2005', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2005</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2004', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2004', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2004</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2003', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2003', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2003</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2002', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2002', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2002</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2001', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2001', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2001</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '2000', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2000', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>2000</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '1999', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1999', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>1999</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '1998', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1998', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>1998</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '1997', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1997', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>1997</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '1996', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1996', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>1996</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '1995', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1995', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>1995</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '1994', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1994', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>1994</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                        <li class=" uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                            
+                                <span tabindex="0" onclick="ResultTabs.changeTab( '1993', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1993', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12 uscb-padding-R-12">
+                                    <span>1993</span>
+                                    
+                                </span>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+        <hr class="uscb-result__divider uscb-hide-md">
+
+        <div class="uscb-result__tab-title uscb-h1 uscb-medium uscb-margin-B-20">2024</div>
+
+        <!-- Mobile -->
+        <div class="uscb-navigation-mobile-label uscb-hide-gt-md">Select Year</div>
+
+        <div class="uscb-input-wrapper uscb-hide-gt-md">
+            
+            <div class="uscb-dropdown-container uscb-layout-row uscb-layout-align-start-center" title="Select Tab" tabindex="0" onclick="DropdownUtil.toggle( 'tab\u002Dmore_text\u002Dlist\u002Dc46df34b16_mbl' )" onkeydown="DropdownUtil.keydownToggle( event, 'tab\u002Dmore_text\u002Dlist\u002Dc46df34b16_mbl' ); event.preventDefault">
+                <div class=" uscb-padding-L-12 uscb-navigation-placeholder-text">2024</div>
+                <div class="uscb-form-dropdown-button-chevron uscb-icon-button">
+                    <i class="o-angle-down-1 uscb-font-2x uscb-color-accent"></i>
+                </div>
+            </div>
+
+            <ul id="tab-more_text-list-c46df34b16_mbl" class="tab-more_text-list-c46df34b16_mbl uscb-result__tabs-dropdown uscb-filter-list uscb-w-100 uscb-hide" style="float: left; position: absolute; z-index: 9999;">
+                <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                    <span tabindex="0" onclick="ResultTabs.changeTab( 'all', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' ); event.preventDefault()" onkeydown="ResultTabs.keydownChangeTab( event, 'all', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                        All
+                    </span>
+                </li>
+
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2024', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2024', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2024
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2023', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2023', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2023
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2022', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2022', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2022
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2021', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2021', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2021
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2020', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2020', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2020
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2019', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2019', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2019
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2018', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2018', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2018
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2017', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2017', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2017
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2016', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2016', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2016
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2015', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2015', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2015
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2014', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2014', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2014
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2013', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2013', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2013
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2012', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2012', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2012
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2011', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2011', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2011
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2010', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2010', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2010
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2009', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2009', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2009
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2008', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2008', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2008
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2007', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2007', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2007
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2006', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2006', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2006
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2005', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2005', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2005
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2004', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2004', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2004
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2003', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2003', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2003
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2002', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2002', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2002
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2001', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2001', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2001
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '2000', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '2000', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                2000
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '1999', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1999', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                1999
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '1998', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1998', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                1998
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '1997', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1997', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                1997
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '1996', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1996', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                1996
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '1995', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1995', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                1995
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '1994', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1994', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                1994
+                            </span>
+                        
+                    </li>
+                
+                    <li class="uscb-filter-parent uscb-layout-row uscb-layout-align-start-center uscb-border-0 uscb-padding-0">
+                        
+                            <span tabindex="0" onclick="ResultTabs.changeTab( '1993', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' )" onkeydown="ResultTabs.keydownChangeTab( event, '1993', 'text\u002Dlist\u002Dc46df34b16', '\/content\/census\/en\/programs\u002Dsurveys\/aspp\/data\/tables\/jcr:content\/root\/responsivegrid\/pagelist', 'page' );" class="uscb-tabs__tabs-text uscb-layout-row uscb-layout-align-start-center uscb-height-100 uscb-width-100 uscb-padding-L-12">
+                                1993
+                            </span>
+                        
+                    </li>
+                
+            </ul>
+        </div>
+    </ul>
+
+
+    
+
+    
+    
+
+
+    <ul class="cmp-list uscb-grid-wrap-container uscb-layout-row uscb-wrap">
+
+        
+        
+        <li class="uscb-list-text__item cmp-list__item uscb-grid-gutter-L">
+    <hr class="uscb-list-hr">
+    <a class="uscb-list-text__item-container cmp-list__item-link" title="2024 Annual Survey of Public Pensions: State &amp; Local Tables" href="/data/tables/2024/econ/aspp/aspp-historical-tables.html">
+        <div class="uscb-tag-label uscb-tag__census_type_data_table">Table</div>
+
+        <div class="cmp-list__item-title uscb-heading-2">2024 Annual Survey of Public Pensions: State &amp; Local Tables</div>
+        
+        <div class="uscb-list-text__item-metadata-container">
+            <div class="uscb-list-text__item-metadata cmp-list__item-date">May 2025</div>
+            
+        
+            
+        </div>
+
+        <div class="cmp-list__item-description uscb-body-small-01">View and download the 2024 Annual Survey of Public Pensions: State &amp; Local tables.</div>
+
+        <div class="uscb-list-text__link-icon">
+            <i class="o-angle-right-circle-1" alt=""></i>
+        </div>
+    </a>
+    <hr class="uscb-list-hr">
+</li>
+    </ul>
+
+    
+    
+
+
+    
+    
+    
+
+    
+
+</div>
+
+
+    
+</div>
+
+    
+</div>
+</div>)   as you see we have tab element below which will help you navigate between the years  we are supposed to identify the latest yoer or the year set on the config  dynamicaly but we need the default to look for the latest year report  like for this insctance it 2024  
+
+as you see we have a way to navigate we look for the link dynamicaly and click the link to the table (<ul class="cmp-list uscb-grid-wrap-container uscb-layout-row uscb-wrap">
+
+        
+        
+        <li class="uscb-list-text__item cmp-list__item uscb-grid-gutter-L">
+    <hr class="uscb-list-hr">
+    <a class="uscb-list-text__item-container cmp-list__item-link" title="2024 Annual Survey of Public Pensions: State &amp; Local Tables" href="/data/tables/2024/econ/aspp/aspp-historical-tables.html">
+        <div class="uscb-tag-label uscb-tag__census_type_data_table">Table</div>
+
+        <div class="cmp-list__item-title uscb-heading-2">2024 Annual Survey of Public Pensions: State &amp; Local Tables</div>
+        
+        <div class="uscb-list-text__item-metadata-container">
+            <div class="uscb-list-text__item-metadata cmp-list__item-date">May 2025</div>
+            
+        
+            
+        </div>
+
+        <div class="cmp-list__item-description uscb-body-small-01">View and download the 2024 Annual Survey of Public Pensions: State &amp; Local tables.</div>
+
+        <div class="uscb-list-text__link-icon">
+            <i class="o-angle-right-circle-1" alt=""></i>
+        </div>
+    </a>
+    <hr class="uscb-list-hr">
+</li>
+    </ul>) do this dynamicaly since when 2025 will be added we will need to  navigate to that tab click the link to the 2025 table  so we require dynamicnes
+     the site will load dynamicaly (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\image2.png)
+and leadus here (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\sample2.txt) here is the sample html hudge file too 
+so the first step here is to find the link to the filter section dynamicaly and (<div class="attachment-list list-base list aem-GridColumn--tablet--12 aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--default--7">
+
+
+
+
+
+
+
+  
+
+
+<div id="attachment-list-7cf5af89e5" class="uscb-list-attachment">
+      
+    <!-- <div class="uscb-list__derived">
+        indexPagination: false
+        indexFiltering: false
+        indexSorting: false
+    </div> -->
+    
+    
+    
+    
+    
+
+    
+    <ul class="cmp-list">
+        
+          
+        
+        <li class="uscb-list-attachment__item cmp-list__item">
+    <div class="uscb-layout-row">
+        <img class="uscb-list-attachment__icon" src="/etc.clientlibs/census/clientlibs/census-pattern-library/resources/images/aff.svg" alt="aff.svg">
+        <div class="uscb-layout-column uscb-margin-L-16">
+            <div>
+                
+                
+                    <a class="uscb-list-attachment__title" href="https://data.census.gov/table/GOVSTIMESERIES.GS00PP02?q=GS00PP02">GS00PP02: State and Locally-Administered Defined Benefit Pension Systems: U.S. and States: 2017 - 2024</a>
+                    <span class="uscb-list-attachment__file-size"></span>
+                
+            </div>
+            
+        </div>
+    </div>
+</li>
+    </ul>
+
+    
+    
+
+
+    
+    
+    
+
+    
+
+</div>
+
+
+    
+</div>) and click it it will leadus to a page like this (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\image3.png) more like a very intricate dashboard to alow us to filter  the data well be for we can donloads it this is the important section  we first have to find the pivot tool  just on top of the table here is a sample html(D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\sample3.txt) its fucking hudge file concentrate on the important elements   we look for the pivot here 
+(<div data-v-b588da45="" class="aqua-flex noprint" style="flex: 0 0 auto;"><section 
+data-v-e2c4a7d0="" class="aqua-layout vertical TableHeader" id="table-header"><!---->
+<div data-v-0c20576b="" data-v-e2c4a7d0="" class="TableToolbar"><div data-v-c97bf12c="" 
+data-v-0c20576b="" class="aqua-layout horizontal align-center justify-start aqua-toolbar" role="toolbar"><div data-v-c97bf12c="" class="aqua-layout horizontal align-center justify-start visible-buttons"><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator" style="height: 66px;"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-datasets" tabindex="0" aria-hidden="false" role="button"><!----><div data-v-130441a6="" data-v-0c20576b="" class="aqua-layout align-center ToolbarCustomButton aqua-activator" justify-start="" style="width: 35.9375rem;"><div data-v-130441a6="" class="aqua-flex aqua-activator data-container" style="flex: 1 1 auto;"><h1 data-v-130441a6="" tabindex="0" class="main-label aqua-toolbar-button-label" style="font-size: 14px;"><span data-v-130441a6="" class="table-id aqua-toolbar-button-label" style="font-size: 14px;">GS00PP02</span><span data-v-130441a6="" class="vertical-divider-line mx-1 aqua-toolbar-button-label" style="height: 12px;"></span><span data-v-130441a6="" class="description aqua-toolbar-button-label" style="font-size: 14px;">State and Locally-Administered Defined Benefit Pension Systems: U.S. and States: 2017 - 2024</span></h1><div data-v-130441a6="" class="main-label-border-bottom aqua-activator"></div><h2 data-v-130441a6="" class="sub-label aqua-activator"><span data-v-130441a6="" class="aqua-activator"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip sub-label-chip measure" tabindex="0" aria-label="Public Sector" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100);"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">Public Sector</div><!----></div></span><span data-v-130441a6="" class="aqua-activator"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip sub-label-chip measure" tabindex="0" aria-label="2024: PUB Public Sector Annual Surveys and Census of Governments" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100);"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">2024: PUB Public Sector Annual Surveys and Census of Governments</div><!----></div></span><span data-v-130441a6="" class="aqua-activator nowrap"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip aqua-activator sub-label-chip visible-chips" tabindex="0" id="sub-chip0" aria-label="Public Sector" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100); width: 66px;"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">Public Sector</div><!----></div><span data-v-e712576f="" data-v-130441a6="" class="ToolbarDropdownTooltip toolbar-button-tooltip" style="display: none;"><span data-v-e712576f="" class="hoverElement"><!----></span></span></span><span data-v-130441a6="" class="aqua-activator nowrap"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip aqua-activator sub-label-chip visible-chips" tabindex="0" id="sub-chip1" aria-label="2024: PUB Public Sector Annual Surveys and Census of Governments" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100); width: 284.969px;"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">2024: PUB Public Sector Annual Surveys and Census of Governments</div><!----></div><span data-v-e712576f="" data-v-130441a6="" class="ToolbarDropdownTooltip toolbar-button-tooltip" style="display: none;"><span data-v-e712576f="" class="hoverElement"><!----></span></span></span><!----><!----></h2><!----><!----></div><div data-v-130441a6="" class="aqua-flex chevron-container aqua-activator" tabindex="0" style="flex: 0 0 auto;"><div data-v-130441a6="" class="chevron aqua-activator"><div data-v-130441a6="" class="aqua-icon aqua-toolbar-button-icon" style="mask-image: url(&quot;https://data.census.gov/assets/chevron-down-b5c894b6.svg&quot;); background-color: rgb(45, 114, 199); width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; max-height: 1.5rem; transition: 100ms;"></div></div></div></div><!----><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator"></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-notes" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-notes-4efb356d.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Notes</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator"></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout 
+aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-filters" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-filter-9fe14ea4.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Filters</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" 
+id="toolbar-button-columns" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: 
+url(&quot;/assets/icon-table-columns-eed93d2a.svg&quot;);"></div><div data-v-062affb0="" 
+class="aqua-toolbar-button-label">Columns</div></div><!----><div data-v-062affb0="" 
+class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-pivot" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-pivot-14c16c0f.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Pivot</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-restore" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/reset-c7965f16.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Restore</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator"></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-codes" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-code-6d06e20f.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Codes</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator">
+</div><div data-v-c97bf12c="" class="visible-toolbar-button">
+<div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout 
+aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical 
+align-center justify-center main-button" id="toolbar-button-download" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-download-cc21d0e8.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Download</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-cite" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-citations-a98d90fc.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Cite</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-share" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/share-758400fa.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Share</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-api" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-api-8a468d56.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">API</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator"></div><div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-map" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-map-28142914.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Map</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator"></div></div><div data-v-c97bf12c="" horizontal="" class="more-button aqua-activator" style=""><div data-v-062affb0="" data-v-c97bf12c="" class="aqua-layout aqua-toolbar-button aqua-activator" tabindex="0"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-more-tools" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/more-908f77a0.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">More Tools</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><!----><!----><div data-v-c97bf12c="" class="aqua-layout collapse-button aqua-toolbar-button" tabindex="0" role="button" aria-label="Press enter to collapse the toolbar"><div data-v-c97bf12c="" class="aqua-icon aqua-icon-toggle" style="mask-image: url(&quot;https://data.census.gov/assets/double-chevron-up-9babc337.svg&quot;); background-color: rgb(45, 114, 199); width: 1.25rem; height: 1.25rem; min-width: 1.25rem; min-height: 1.25rem; max-height: 1.25rem; transition: 500ms;"></div></div><div data-v-c97bf12c="" class="aqua-layout measure-buttons" horizonal=""><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator" style="height: 66px;"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-datasets" tabindex="0" aria-hidden="false" role="button"><!----><div data-v-130441a6="" data-v-0c20576b="" class="aqua-layout align-center ToolbarCustomButton aqua-activator" justify-start="" style="width: 35.9375rem;"><div data-v-130441a6="" class="aqua-flex aqua-activator data-container" style="flex: 1 1 auto;"><h1 data-v-130441a6="" tabindex="0" class="main-label aqua-toolbar-button-label" style="font-size: 14px;"><span data-v-130441a6="" class="table-id aqua-toolbar-button-label" style="font-size: 14px;">GS00PP02</span><span data-v-130441a6="" 
+class="vertical-divider-line mx-1 aqua-toolbar-button-label" style="height: 12px;"></span><span data-v-130441a6="" class="description aqua-toolbar-button-label" style="font-size: 14px;">State and Locally-Administered Defined Benefit Pension Systems: U.S. and States: 2017 - 2024</span></h1><div data-v-130441a6="" class="main-label-border-bottom aqua-activator"></div><h2 data-v-130441a6="" class="sub-label aqua-activator"><span data-v-130441a6="" class="aqua-activator"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip sub-label-chip measure" tabindex="0" aria-label="Public Sector" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100);"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">Public Sector
+</div><!----></div></span><span data-v-130441a6="" class="aqua-activator"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip sub-label-chip measure" tabindex="0" aria-label="2024: PUB Public Sector Annual Surveys and Census of Governments" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100);"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">2024: PUB Public Sector Annual Surveys and Census of Governments</div><!----></div></span><span data-v-130441a6="" class="aqua-activator nowrap"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip aqua-activator sub-label-chip visible-chips" tabindex="0" id="sub-chip0" aria-label="Public Sector" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100); width: 66px;"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">Public Sector</div><!----></div><span data-v-e712576f="" data-v-130441a6="" class="ToolbarDropdownTooltip toolbar-button-tooltip" style="display: none;"><span data-v-e712576f="" class="hoverElement"><!----></span></span></span><span data-v-130441a6="" class="aqua-activator nowrap"><div data-v-130441a6="" class="aqua-layout horizontal align-center justify-center aqua-chip aqua-activator sub-label-chip visible-chips" tabindex="0" id="sub-chip1" aria-label="2024: PUB Public Sector Annual Surveys and Census of Governments" style="color: rgb(51, 51, 51); background-color: rgb(236, 241, 244); border-color: rgb(100, 100, 100); width: 284.969px;"><div class="aqua-layout vertical justify-start aqua-chip_icon-area"></div><div class="aqua-flex aqua-chip_label-area aqua-text-small-caption" style="flex: 1 1 auto;">2024: PUB Public Sector Annual Surveys and Census of Governments</div><!----></div><span data-v-e712576f="" data-v-130441a6="" class="ToolbarDropdownTooltip toolbar-button-tooltip" style="display: none;"><span data-v-e712576f="" class="hoverElement"><!----></span></span></span><!----><!----></h2><!----><!----></div><div data-v-130441a6="" class="aqua-flex chevron-container aqua-activator" tabindex="0" style="flex: 0 0 auto;"><div data-v-130441a6="" class="chevron aqua-activator"><div data-v-130441a6="" class="aqua-icon aqua-toolbar-button-icon" style="mask-image: url(&quot;https://data.census.gov/assets/chevron-down-b5c894b6.svg&quot;); background-color: rgb(45, 114, 199); width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; max-height: 1.5rem; transition: 100ms;"></div></div></div></div><!----><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" 
+class="mx-1 aqua-toolbar-separator button measure"></div><div 
+data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" 
+data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator">
+<div data-v-062affb0="" class="aqua-layout vertical align-center 
+justify-center main-button" id="toolbar-button-notes" tabindex="0" aria-hidden="false" 
+role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center 
+justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-notes-4efb356d.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Notes</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button disabled" id="toolbar-button-recommended-view" tabindex="-1" aria-hidden="true" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-recommended-view-425b7b96.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Recommended View</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-filters" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-filter-9fe14ea4.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Filters</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-columns" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-table-columns-eed93d2a.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Columns</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-pivot" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-pivot-14c16c0f.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Pivot</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-restore" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/reset-c7965f16.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Restore</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-codes" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-code-6d06e20f.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Codes</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-download" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-download-cc21d0e8.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Download</div></div><!----><div data-v-062affb0=""
+ class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-cite" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-citations-a98d90fc.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Cite</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" 
+class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-share" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/share-758400fa.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Share</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-api" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-api-8a468d56.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">API</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-map" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-map-28142914.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Map</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!---->
+</div></div><div data-v-c97bf12c="" class="button measure">
+<div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-chart" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-chart-line-40016932.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Chart</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-print" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-print-04e8848a.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Print</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-geos" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-geographies-76267851.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Geos</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div><div data-v-c97bf12c="" class="mx-1 aqua-toolbar-separator button measure"></div><div data-v-c97bf12c="" class="button measure"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-more-data" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-more-data-1791cd3d.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">More Data</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div></div></div><!----></div></section><!----><!----></div>)
+
+we can even look for it dynamicaly with text i dont know (<div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-pivot" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-pivot-14c16c0f.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Pivot</div></div><!----><div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div>)
+just dont use elements that are likely to change   when we click the pivot you can see there is a right side bar that opens up (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\image4.png) you can see in the scrreen shot i have anotated it 
+as you see in that sample it changed (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\sample4.txt) in this panell (<div class="ag-tool-panel-wrapper" role="tabpanel" id="ag-49" aria-labelledby="ag-48-button"><div class="ag-tool-panel-horizontal-resize"></div><div class="ag-column-panel"><div class="ag-pivot-mode-panel">
+                <!--AG-TOGGLE-BUTTON--><div role="presentation" ref="cbPivotMode" class="ag-pivot-mode-select ag-labeled ag-label-align-right ag-toggle-button ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-toggle-button-label" id="ag-53-label">Pivot Mode</div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-toggle-button-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-toggle-button-input" type="checkbox" id="ag-53-input" tabindex="0" aria-labelledby="ag-53-label">
+                </div>
+            </div>
+            </div><div class="ag-column-select ag-column-panel-column-select">
+            <!--AG-PRIMARY-COLS-HEADER--><div class="ag-column-select-header" role="presentation" ref="primaryColsHeaderPanel">
+            <div ref="eExpand" class="ag-column-select-header-icon ag-hidden" tabindex="0" aria-hidden="true"><span class="ag-icon ag-icon-tree-open" unselectable="on" role="presentation"></span><span class="ag-icon ag-icon-tree-closed ag-hidden" unselectable="on" role="presentation" aria-hidden="true"></span><span class="ag-icon ag-icon-tree-indeterminate ag-hidden" unselectable="on" role="presentation" aria-hidden="true"></span></div>
+            <!--AG-CHECKBOX--><div role="presentation" ref="eSelect" class="ag-column-select-header-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-indeterminate" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-56-input" tabindex="0" aria-label="Toggle Select All Columns">
+                </div>
+            </div>
+            <!--AG-INPUT-TEXT-FIELD--><div role="presentation" class="ag-column-select-header-filter-wrapper ag-labeled ag-label-align-left ag-text-field ag-input-field" ref="eFilterTextField">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-text-field-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-text-field-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-text-field-input" type="text" id="ag-57-input" tabindex="0" aria-label="Filter Columns Input" placeholder="Search...">
+                </div>
+            </div>
+        </div>
+            <!--AG-PRIMARY-COLS-LIST--><div class="ag-column-select-list" role="presentation" ref="primaryColsListPanel"><div class="ag-virtual-list-viewport ag-column-select-virtual-list-viewport ag-focus-managed" role="presentation"><div class="ag-tab-guard ag-tab-guard-top" role="presentation" tabindex="0"></div>
+                <div class="ag-virtual-list-container ag-column-select-virtual-list-container" ref="eContainer" role="tree" aria-label="Column List" style="height: 264px;"><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="1" tabindex="-1" aria-level="1" aria-label="Year Column" aria-describedby="ag-424-input" style="height: 24px; top: 0px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-424-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Year</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="2" tabindex="-1" aria-level="1" aria-label="Geographic identifier code Column" aria-describedby="ag-426-input" style="height: 24px; top: 24px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-426-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (hidden)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Geographic identifier code</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="3" tabindex="-1" aria-level="1" aria-label="Geographic Area Name Column" aria-describedby="ag-428-input" style="height: 24px; top: 48px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-428-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Geographic Area Name</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="4" tabindex="-1" aria-level="1" aria-label="Survey Component Column" aria-describedby="ag-430-input" style="height: 24px; top: 72px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-430-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (hidden)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Survey Component</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="5" tabindex="-1" aria-level="1" aria-label="Meaning of Survey Component Column" aria-describedby="ag-432-input" style="height: 24px; top: 96px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-432-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Meaning of Survey Component</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="6" tabindex="-1" aria-level="1" aria-label="Aggregate Description Column" aria-describedby="ag-434-input" style="height: 24px; top: 120px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-434-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Aggregate Description</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="7" tabindex="-1" aria-level="1" aria-label="Meaning of Aggregate Description Column" aria-describedby="ag-436-input" style="height: 24px; top: 144px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-436-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Meaning of Aggregate Description</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="8" tabindex="-1" aria-level="1" aria-label="Type of Government Column" aria-describedby="ag-438-input" style="height: 24px; top: 168px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-438-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Type of Government</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="9" tabindex="-1" aria-level="1" aria-label="Meaning of Type of Government Column" aria-describedby="ag-440-input" style="height: 24px; top: 192px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-440-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Meaning of Type of Government</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="10" tabindex="-1" aria-level="1" aria-label="Amount Column" aria-describedby="ag-442-input" style="height: 24px; top: 216px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-442-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Amount</span>
+        </div></div><div class="ag-virtual-list-item ag-column-select-virtual-list-item" role="treeitem" aria-setsize="11" aria-posinset="11" tabindex="-1" aria-level="1" aria-label="Coefficent of Variation for Amount (percent) Column" aria-describedby="ag-444-input" style="height: 24px; top: 240px;"><div class="ag-column-select-column ag-column-select-indent-0" aria-hidden="true">
+            <!--AG-CHECKBOX--><div role="presentation" ref="cbSelect" class="ag-column-select-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" aria-hidden="true" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper ag-checked" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-444-input" tabindex="-1" aria-label="Press SPACE to toggle visibility (visible)">
+                </div>
+            </div><span class="ag-icon ag-icon-grip ag-drag-handle ag-column-select-column-drag-handle" unselectable="on" role="presentation"></span>
+            <span class="ag-column-select-column-label" ref="eLabel">Coefficent of Variation for Amount (percent)</span>
+        </div></div></div>
+            <div class="ag-tab-guard ag-tab-guard-bottom" role="presentation" tabindex="0"></div></div></div>
+        <div class="ag-resizer-wrapper">
+        <div ref="eTopLeftResizer" class="ag-resizer ag-resizer-topLeft"></div>
+        <div ref="eTopResizer" class="ag-resizer ag-resizer-top"></div>
+        <div ref="eTopRightResizer" class="ag-resizer ag-resizer-topRight"></div>
+        <div ref="eRightResizer" class="ag-resizer ag-resizer-right"></div>
+        <div ref="eBottomRightResizer" class="ag-resizer ag-resizer-bottomRight"></div>
+        <div ref="eBottomResizer" class="ag-resizer ag-resizer-bottom" style="pointer-events: all;"></div>
+        <div ref="eBottomLeftResizer" class="ag-resizer ag-resizer-bottomLeft"></div>
+        <div ref="eLeftResizer" class="ag-resizer ag-resizer-left"></div>
+    </div></div><div class="ag-unselectable ag-column-drop ag-column-drop-vertical ag-focus-managed ag-column-drop-empty" role="presentation"><div aria-hidden="true" class="ag-column-drop-title-bar ag-column-drop-vertical-title-bar"><span class="ag-icon ag-icon-group ag-column-drop-icon ag-column-drop-vertical-icon" unselectable="on" role="presentation"></span><span class="ag-column-drop-title ag-column-drop-vertical-title">Row Groups</span></div><div class="ag-column-drop-list ag-column-drop-vertical-list" role="listbox" aria-label="Row Groups"><span class="ag-column-drop-empty-message ag-column-drop-vertical-empty-message">Drag here to set row groups</span></div><div class="ag-resizer-wrapper">
+        <div ref="eTopLeftResizer" class="ag-resizer ag-resizer-topLeft"></div>
+        <div ref="eTopResizer" class="ag-resizer ag-resizer-top"></div>
+        <div ref="eTopRightResizer" class="ag-resizer ag-resizer-topRight"></div>
+        <div ref="eRightResizer" class="ag-resizer ag-resizer-right"></div>
+        <div ref="eBottomRightResizer" class="ag-resizer ag-resizer-bottomRight"></div>
+        <div ref="eBottomResizer" class="ag-resizer ag-resizer-bottom" style="pointer-events: all;"></div>
+        <div ref="eBottomLeftResizer" class="ag-resizer ag-resizer-bottomLeft"></div>
+        <div ref="eLeftResizer" class="ag-resizer ag-resizer-left"></div>
+    </div></div><div class="ag-unselectable ag-column-drop ag-column-drop-vertical ag-focus-managed ag-column-drop-empty ag-last-column-drop" role="presentation"><div aria-hidden="true" class="ag-column-drop-title-bar ag-column-drop-vertical-title-bar"><span class="ag-icon ag-icon-aggregation ag-column-drop-icon ag-column-drop-vertical-icon" unselectable="on" role="presentation"></span><span class="ag-column-drop-title ag-column-drop-vertical-title">Values</span></div><div class="ag-column-drop-list ag-column-drop-vertical-list" role="listbox" aria-label="Values"><span class="ag-column-drop-empty-message ag-column-drop-vertical-empty-message">Drag here to aggregate</span></div></div><div class="ag-unselectable ag-column-drop ag-column-drop-vertical ag-focus-managed ag-column-drop-empty ag-hidden" role="presentation" aria-hidden="true"><div aria-hidden="true" class="ag-column-drop-title-bar ag-column-drop-vertical-title-bar"><span class="ag-icon ag-icon-pivot ag-column-drop-icon ag-column-drop-vertical-icon" unselectable="on" role="presentation"></span><span class="ag-column-drop-title ag-column-drop-vertical-title">Column Labels</span></div><div class="ag-column-drop-list ag-column-drop-vertical-list" role="listbox" aria-label="Column Labels"><span class="ag-column-drop-empty-message ag-column-drop-vertical-empty-message">Drag here to set column labels</span></div></div></div></div>)
+     we need to ensure these check boxess are selected  
+     ("Year"
+     "Geographic Area Name"
+     "Meaning of Survey Component"
+     "Aggregate Description"
+     "Meaning of Aggregate Description"
+     "Type of Government"
+     "Meaning of Type of Government"
+     "Amount"
+     "Coefficent of Variation for Amount (percent)") then after ensuring those checkboxes are checked we are supposed to look cor the downlod button arround the same are as Download (<div data-v-c97bf12c="" class="visible-toolbar-button"><div data-v-062affb0="" data-v-0c20576b="" class="aqua-layout aqua-toolbar-button aqua-activator"><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center main-button" id="toolbar-button-download" tabindex="0" aria-hidden="false" role="button"><!----><!----><div data-v-062affb0="" class="aqua-layout vertical align-center justify-center aqua-toolbar-button-layout"><div data-v-062affb0="" class="aqua-toolbar-button-icon" style="mask-image: url(&quot;/assets/icon-download-cc21d0e8.svg&quot;);"></div><div data-v-062affb0="" class="aqua-toolbar-button-label">Download</div></div><!---->
+     <div data-v-062affb0="" class="aqua-toolbar-button-focus-indicator"></div></div><!----></div></div>)
+we look for it dynamicaly when we click it (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\image5.png)  a modal will pop up (<div class="" aria-labelledby="dialog-title" aria-describedby="dialog-description"><div role="presentation" class="aqua-dialog-backdrop"></div><div class="aqua-card aqua-dialog closebutton large pa-6" tabindex="0" elevated="" aria-modal="true" role="dialog"><!----><!----><div class="aqua-layout vertical align-start justify-start"><div data-v-f5519bb3="" class="aqua-layout vertical DownloadDialog"><h2 data-v-f5519bb3="" id="dialog-title" class="aqua-dialog-title h4">Download Table Data</h2><div data-v-f5519bb3="" class="ml-4 mt-3">Choose a format to download the table data:</div><div data-v-f5519bb3="" class="aqua-layout inline vertical align-start justify-start aqua-radio-group mt-3 ml-4" role="radiogroup"><div data-v-f5519bb3="" class="aqua-layout horizontal align-center justify-start mt-1"><div data-v-f5519bb3="" class="aqua-layout horizontal align-start justify-start aqua-radio pa-1" tabindex="0"><div class="aqua-flex checkOuter aqua-fullheight" style="flex: 0 0 auto;"><div class="aqua-layout align-center justify-center check-layout aqua-fullheight"><div class="aqua-circular-focus-indicator focus-indicator"><div class="offset" style="left: 0.5625rem; top: 0.5625rem;"><div class="dot" style="width: 1.9375rem; height: 1.9375rem;"></div></div></div><div class="aqua-layout align-center justify-center check aqua-fullheight aqua-fullwidth"><input type="radio" tabindex="-1"></div></div></div><div class="aqua-flex" style="flex: 1 1 auto;"><div class="radio-label"></div></div></div><div data-v-f5519bb3="" class="aqua-icon" style="mask-image: url(&quot;/assets/icon-excel-de826eb3.svg&quot;); background-color: rgb(19, 128, 71); width: 1.875rem; height: 1.875rem; min-width: 1.875rem; min-height: 1.875rem; max-height: 1.875rem; transition: 500ms;"></div><div data-v-f5519bb3="" class="ml-2">Excel: Presentation-ready Excel format</div></div><div data-v-f5519bb3="" class="aqua-layout horizontal align-center justify-start mt-1"><div data-v-f5519bb3="" class="aqua-layout horizontal align-start justify-start aqua-radio pa-1" tabindex="0"><div class="aqua-flex checkOuter aqua-fullheight" style="flex: 0 0 auto;"><div class="aqua-layout align-center justify-center check-layout aqua-fullheight"><div class="aqua-circular-focus-indicator focus-indicator"><div class="offset" style="left: 0.5625rem; top: 0.5625rem;"><div class="dot" style="width: 1.9375rem; height: 1.9375rem;"></div></div></div><div class="aqua-layout align-center justify-center check aqua-fullheight aqua-fullwidth"><input type="radio" tabindex="-1"></div></div></div><div class="aqua-flex" style="flex: 1 1 auto;"><div class="radio-label"></div></div></div><div data-v-f5519bb3="" class="aqua-icon" style="mask-image: url(&quot;/assets/icon-csv-de4a7709.svg&quot;); background-color: rgb(77, 182, 172); width: 1.875rem; height: 1.875rem; min-width: 1.875rem; min-height: 1.875rem; max-height: 1.875rem; transition: 500ms;"></div><div data-v-f5519bb3="" class="ml-2">CSV: Table-view .csv format</div></div><div data-v-f5519bb3="" class="aqua-layout horizontal align-center justify-start mt-1"><div data-v-f5519bb3="" class="aqua-layout horizontal align-start justify-start aqua-radio pa-1" tabindex="0"><div class="aqua-flex checkOuter aqua-fullheight" style="flex: 0 0 auto;"><div class="aqua-layout align-center justify-center check-layout aqua-fullheight"><div class="aqua-circular-focus-indicator focus-indicator"><div class="offset" style="left: 0.5625rem; top: 0.5625rem;"><div class="dot" style="width: 1.9375rem; height: 1.9375rem;"></div></div></div><div class="aqua-layout align-center justify-center check aqua-fullheight aqua-fullwidth"><input type="radio" tabindex="-1"></div></div></div><div class="aqua-flex" style="flex: 1 1 auto;"><div class="radio-label"></div></div></div><div data-v-f5519bb3="" class="aqua-icon" style="mask-image: url(&quot;/assets/icon-zip-faa94d0c.svg&quot;); background-color: rgb(230, 171, 41); width: 1.875rem; height: 1.875rem; min-width: 1.875rem; min-height: 1.875rem; max-height: 1.875rem; transition: 500ms;"></div><div data-v-f5519bb3="" class="ml-2">ZIP: Flat, machine-readable .csv files including GEOIDs</div></div></div></div><div class="aqua-layout horizontal align-center justify-center aqua-dialog-button-layout"><div class="aqua-spacer"></div><div data-v-6f898f59="" class="aqua-layout horizontal AquaButtonRow"><div id="aqua-dialog-buttons"><button data-v-f5519bb3="" class="aqua-button aqua-activator disabled download-button" tabindex="0" primary="" aria-label="Download Data">DOWNLOAD DATA</button></div></div></div></div><div tabindex="0" class="aqua-dialog-close-button" aria-label="Close Dialog" role="button"><div class="aqua-icon" style="mask-image: url(&quot;https://data.census.gov/assets/close-56da18bd.svg&quot;); background-color: rgb(17, 46, 81); width: 1rem; height: 1rem; min-width: 1rem; min-height: 1rem; max-height: 1rem; transition: 500ms;"></div></div><!----></div></div>)
+ we are supposed to check excel(<div data-v-f5519bb3="" class="aqua-layout horizontal align-center justify-start mt-1"><div data-v-f5519bb3="" class="aqua-layout horizontal align-start justify-start aqua-radio pa-1" tabindex="0"><div class="aqua-flex checkOuter aqua-fullheight" style="flex: 0 0 auto;"><div class="aqua-layout align-center justify-center check-layout aqua-fullheight"><div class="aqua-circular-focus-indicator focus-indicator"><div class="offset" style="left: 0.5625rem; top: 0.5625rem;"><div class="dot" style="width: 1.9375rem; height: 1.9375rem;"></div></div></div><div class="aqua-layout align-center justify-center check aqua-fullheight aqua-fullwidth"><input type="radio" tabindex="-1"></div></div></div><div class="aqua-flex" style="flex: 1 1 auto;"><div class="radio-label"></div></div></div><div data-v-f5519bb3="" class="aqua-icon" style="mask-image: url(&quot;/assets/icon-excel-de826eb3.svg&quot;); background-color: rgb(19, 128, 71); width: 1.875rem; height: 1.875rem; min-width: 1.875rem; min-height: 1.875rem; max-height: 1.875rem; transition: 500ms;"></div><div data-v-f5519bb3="" class="ml-2">Excel: Presentation-ready Excel format</div></div>
+ ) then click the download data button dynamicaly the button will be active after checking the excel radio button (<div data-v-6f898f59="" class="aqua-layout horizontal AquaButtonRow"><div id="aqua-dialog-buttons"><button data-v-f5519bb3="" class="aqua-button aqua-activator download-button" tabindex="0" primary="" aria-label="Download Data">DOWNLOAD DATA</button></div></div>)
+
+this will triger the download of an excell file (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\GOVSTIMESERIES.GS00PP02-2026-04-10T091501.xlsx)
+here is a sample of the downloaded fiel form here its prety direct analyze the excel file as you notice we have 2 dtabs so i dentify the tabs dynamically no hardcoding  we are interested in the data tab (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\image6.png firs thing to not are the instructions in the runbook (The reporting year for which the data is displayed, lasts from July 1, 20NN to June 31, 20NN. The monthly data display frequency is configured in the dataset. Please fill in the same data from the report for each month included in the period.))
+ this meening the results will look exactly this way(D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Master_data\Master_USAF_CENSUS_DATA.csv) these are the altimate results based on the mapping  given this is 2024 data than the results will be tha same for all this months (2023-07
+2023-08
+2023-09
+2023-10
+2023-11
+2023-12
+2024-01
+2024-02
+2024-03
+2024-04
+2024-05
+2024-06) 
+ based on the runbook this is the finatial year of 2024   gues if a 2025 data the results will be this (2024-07
+2024-08
+2024-09
+2024-10
+2024-11
+2024-12
+2025-01
+2025-02
+2025-03
+2025-04
+2025-05
+2025-06) and so on we are picking the lates data from the file  and alocating it for the entire finacial year  like for this sub header (Census Annual Survey of Public Pensions, State & Local, Total Contributions) it means we filter for (State and Local
+) in the  (Meaning of Type of Government) you can see the latest value in the filter is 2024 (D:\Projects\SIMBA-RUNBOOKS\USAF_CENSUS_RunBook\Project_information\image7.png) giving us the amount to be 
+(305,791,756,592
+)  this is what we are supposed to devide by 1000  then save it in the Master  for all the months in that finacial year  hence the results you can see   then upfter updating all the values as instructed  we will save the out put in the output folder with timestamped subfolders for every run  and a latest folder always holding the latest files in every run its not cumulative data so always tryst the source every time  so we will have the meta zip and data filedont waste tokens lets get codding 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
