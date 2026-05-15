@@ -190,13 +190,19 @@ class CensusExcelParser:
         )
 
         # Map to series columns
+        # Build case-insensitive lookup (Census may change casing between releases)
+        filter_lookup = {
+            (gt.lower(), am.lower()): idx
+            for (gt, am), idx in config.FILTER_TO_COL_INDEX.items()
+        }
+
         series_values = {}
         matched = 0
         unmatched = []
 
         for rec in year_records:
-            key = (rec['govt_type'], rec['agg_meaning'])
-            col_idx = config.FILTER_TO_COL_INDEX.get(key)
+            key = (rec['govt_type'].lower(), rec['agg_meaning'].lower())
+            col_idx = filter_lookup.get(key)
 
             if col_idx is not None and rec['amount'] is not None:
                 # Divide by 1000 as per the runbook
